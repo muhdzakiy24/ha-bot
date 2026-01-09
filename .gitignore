@@ -1,0 +1,20 @@
+# Environment variables
+.env
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs
+*.log
+nohup.out
+
+# IDEs
+.vscode/
+.idea/
