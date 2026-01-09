@@ -5,6 +5,16 @@
 
 This is a Discord bot that uses OpenAI's GPT models (defaulting to GPT-5 Mini) and the Model Context Protocol (MCP) to control your Home Assistant instance.
 
+## Architecture Explained
+
+This bot uses a **Local MCP Adapter** architecture. It does not require any special MCP integrations to be installed on your Home Assistant server.
+
+1.  **Bot (`main.py`)**: Acts as a pure **MCP Client**. It speaks only the Model Context Protocol (JSON-RPC) and asks for tools like "list_devices" or "turn_on". It has no direct knowledge of Home Assistant's API.
+2.  **Adapter (`mcp-server-home-assistant`)**: Runs as a subprocess. I have patched this library to act as a translation layer. It accepts standard MCP commands from the bot and **translates** them into standard Home Assistant WebSocket commands (like `get_states` and `call_service`).
+3.  **Home Assistant**: Receives standard WebSocket commands, executes them, and returns the result.
+
+This design ensures the bot remains a clean MCP implementation while being compatible with any standard Home Assistant installation out of the box.
+
 ## Features
 
 -   **Natural Language Control**: "Turn off the lights in the kitchen" or "What is the temperature in the living room?"
