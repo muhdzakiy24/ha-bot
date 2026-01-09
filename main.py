@@ -123,7 +123,7 @@ async def run_conversation(message: discord.Message):
                     function_name = tool_call.function.name
                     function_args = tool_call.function.arguments
                     
-                    logger.info(f"Executing tool: {function_name} with args: {function_args}")
+                    logger.info(f"Executing tool: {function_name}")
                     
                     # Parse arguments
                     import json
@@ -181,7 +181,7 @@ async def on_ready():
 
 @discord_client.event
 async def on_message(message):
-    logger.info(f"Message received from {message.author}: {message.content} (Channel: {message.channel})")
+    logger.info(f"Message received from {message.author} (Channel: {message.channel})")
     if message.author == discord_client.user:
         return
 
